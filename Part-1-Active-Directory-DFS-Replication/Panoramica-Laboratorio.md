@@ -84,7 +84,7 @@ Nel laboratorio sono state predisposte cartelle condivise per consentire l'acces
 Sono stati effettuati test in entrambe le direzioni:
 
 - Creazione di file e cartelle su SERVER01 e verifica della loro presenza su SERVER02.
-- Creazione della cartella `TEST_AUSTRALIA` su SERVER02 e verifica della sua presenza su SERVER01.
+- Creazione della cartella `Pubblica` su SERVER02 e verifica della sua presenza su SERVER01.
 
 I test hanno confermato la sincronizzazione bidirezionale degli elementi utilizzati durante le prove.
 
@@ -94,7 +94,7 @@ L'infrastruttura realizzata in questa prima fase è composta da due server virtu
 
 Non è stata ancora configurata una separazione geografica tra sedi, né sono stati creati siti Active Directory distinti per sedi remote.
 
-La cartella `TEST_AUSTRALIA` è esclusivamente un elemento utilizzato durante il test di replica e non rappresenta una sede geografica.
+La cartella `Pubblica` è esclusivamente un elemento utilizzato durante il test di replica e non rappresenta una sede geografica.
 
 ## 9. Sviluppi futuri – Parte 2
 
