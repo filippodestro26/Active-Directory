@@ -1,84 +1,67 @@
-# Active Directory -- Laboratori Windows Server
+# Active Directory - Laboratori Windows Server
 
 ## Panoramica
 
-Questo repository raccoglie laboratori pratici dedicati
-all'amministrazione di Microsoft Windows Server 2022 e ai servizi di
-Active Directory.
+Questo repository raccoglie laboratori pratici dedicati all'amministrazione di Microsoft Windows Server 2022 e ai servizi di Active Directory.
 
-L'obiettivo è progettare, configurare, verificare e documentare scenari
-di infrastruttura IT in un ambiente virtualizzato, sviluppando
-competenze pratiche nell'amministrazione dei server, nella gestione dei
-domini, nei servizi DNS e nella replica dei dati.
+L'obiettivo è progettare, configurare, verificare e documentare scenari di infrastruttura IT in un ambiente virtualizzato, sviluppando competenze pratiche nell'amministrazione dei server, nella gestione dei domini, nei servizi DNS e nella replica dei dati.
 
 ## Ambiente di laboratorio
 
--   **Sistema operativo:** Windows Server 2022 Standard Evaluation
--   **Virtualizzazione:** VMware
--   **Servizio directory:** Active Directory Domain Services (AD DS)
--   **Dominio di laboratorio:** `destronet.local`
--   **Server:** `SERVER01` e `SERVER02`
+- **Sistema operativo:** Windows Server 2022 Standard Evaluation
+- **Virtualizzazione:** VMware
+- **Servizio directory:** Active Directory Domain Services (AD DS)
+- **Dominio di laboratorio:** `destronet.local`
+- **Server:** `SERVER01` e `SERVER02`
 
-> Tutte le configurazioni descritte in questo repository fanno
-> riferimento a un ambiente di laboratorio virtualizzato.
+Tutte le configurazioni descritte in questo repository fanno riferimento a un ambiente di laboratorio virtualizzato.
 
 ## Laboratori
 
-### Parte 1 -- Active Directory e replica DFS
+### Parte 1 - Active Directory e DFS Replication
 
-Questa parte documenta la realizzazione di un ambiente Active Directory
-con due Domain Controller e la configurazione della replica DFS.
+Questa parte documenta la realizzazione di un ambiente Active Directory composto da due Domain Controller e la configurazione della replica DFS.
 
 Attività svolte:
 
--   Configurazione del dominio Active Directory.
--   Configurazione del Domain Controller `SERVER01`.
--   Aggiunta di `SERVER02` al dominio esistente.
--   Promozione di `SERVER02` a Domain Controller aggiuntivo.
--   Configurazione dei servizi Active Directory e DNS.
--   Configurazione del Global Catalog.
--   Verifica della topologia di replica di Active Directory.
--   Configurazione della replica DFS.
--   Test di replica bidirezionale di file e cartelle tra i due server.
+- Configurazione del dominio Active Directory.
+- Installazione e configurazione del Domain Controller `SERVER01`.
+- Aggiunta di `SERVER02` al dominio esistente.
+- Promozione di `SERVER02` a Domain Controller aggiuntivo.
+- Configurazione e verifica dei servizi DNS.
+- Configurazione del Global Catalog.
+- Verifica della topologia di replica di Active Directory.
+- Configurazione e test di DFS Replication.
+- Verifica della sincronizzazione del file `test01` da `SERVER01` a `SERVER02`.
 
-**Nota:** la verifica della topologia di replica di Active Directory e i
-test di replica DFS sono attività distinte. La documentazione dei test
-specificherà i risultati effettivamente verificati.
+**Nota tecnica:** la verifica della topologia di replica di Active Directory e il test di DFS Replication sono attività distinte e vengono documentate separatamente.
 
-### Parte 2 -- Siti geografici Active Directory: Italia e Australia
+### Parte 2 - In preparazione
 
-**Stato: pianificata**
-
-La seconda parte estenderà il laboratorio simulando un'infrastruttura
-distribuita geograficamente tra Italia e Australia.
-
-Attività previste:
-
--   Creazione e configurazione di siti Active Directory distinti.
--   Associazione delle subnet ai rispettivi siti.
--   Configurazione dei collegamenti tra siti (Site Links).
--   Analisi e verifica della replica di Active Directory tra siti.
--   Progettazione e configurazione di DFS Namespace.
--   Verifica dell'accesso alle risorse condivise tra le sedi.
+La seconda parte del progetto verrà documentata in una sezione separata, quando saranno state definite e realizzate le relative attività.
 
 ## Obiettivi del progetto
 
--   Sviluppare competenze pratiche nell'amministrazione di Windows
-    Server.
--   Comprendere il funzionamento di Active Directory Domain Services.
--   Gestire Domain Controller e servizi DNS.
--   Configurare e verificare la replica di Active Directory e DFS.
--   Progettare un'infrastruttura distribuita su più sedi.
--   Documentare attività, configurazioni e test in un portfolio tecnico.
+- Sviluppare competenze pratiche nell'amministrazione di Windows Server.
+- Comprendere il funzionamento di Active Directory Domain Services.
+- Gestire Domain Controller e servizi DNS.
+- Comprendere e verificare la replica di Active Directory.
+- Configurare e verificare DFS Replication.
+- Documentare procedure, configurazioni e risultati dei test in un portfolio tecnico.
 
 ## Struttura del repository
 
-La documentazione sarà organizzata in sezioni separate per ciascuna
-parte del progetto, con guide, schermate, diagrammi e risultati dei
-test.
+La documentazione è organizzata in sezioni separate per ciascuna parte del progetto.
+
+Ogni laboratorio può contenere:
+
+- Documentazione tecnica.
+- Procedure di configurazione.
+- Schermate delle attività svolte.
+- Verifiche e risultati dei test.
 
 ## Nota
 
-Questo progetto è realizzato a scopo didattico e professionale in un
-ambiente virtualizzato. Nella documentazione non verranno pubblicate
-password, credenziali o altre informazioni riservate.
+Questo progetto è realizzato a scopo didattico e professionale in un ambiente virtualizzato.
+
+Nella documentazione non verranno pubblicate password, credenziali o altre informazioni riservate.
