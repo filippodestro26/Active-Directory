@@ -4,7 +4,7 @@
 
 Questa fase del laboratorio documenta l'aggiunta di SERVER02 al dominio Active Directory esistente e la sua successiva promozione a Domain Controller aggiuntivo.
 
-L'obiettivo è ottenere due Domain Controller nello stesso dominio, predisponendo l'infrastruttura per la replica dei servizi Active Directory e DNS.
+L'obiettivo è realizzare un'infrastruttura con due Domain Controller appartenenti allo stesso dominio, predisponendo l'ambiente per la replica dei servizi Active Directory e DNS.
 
 ## 2. Ambiente di laboratorio
 
@@ -20,7 +20,7 @@ L'obiettivo è ottenere due Domain Controller nello stesso dominio, predisponend
 | DNS preferito | `192.168.1.24` |
 | Domain Controller esistente | SERVER01 |
 
-## 3. Preparazione della macchina
+## 3. Preparazione della macchina virtuale
 
 SERVER02 è stato predisposto come seconda macchina virtuale Windows Server 2022.
 
@@ -34,7 +34,13 @@ Successivamente sono stati verificati:
 - Gateway predefinito.
 - Server DNS utilizzato.
 
-Il DNS preferito è stato configurato con l'indirizzo IPv4 di SERVER01 (`192.168.1.24`), in modo da consentire a SERVER02 di individuare il dominio Active Directory esistente.
+Il DNS preferito è stato configurato con l'indirizzo IPv4 di SERVER01:
+
+```text
+192.168.1.24
+```
+
+Questa configurazione ha consentito a SERVER02 di individuare il dominio Active Directory esistente.
 
 ## 4. Ingresso nel dominio
 
@@ -121,24 +127,34 @@ All'interno della sezione Servers sono stati individuati SERVER01 e SERVER02.
 
 Entrambi risultano configurati come Domain Controller e Global Catalog.
 
-## 8. Considerazioni tecniche
+## 8. Configurazione risultante
 
 Al termine della promozione, il dominio dispone di due Domain Controller:
 
 | Server | Ruolo |
 |---|---|
-| SERVER01 | Domain Controller principale, DNS e Global Catalog |
+| SERVER01 | Domain Controller, DNS e Global Catalog |
 | SERVER02 | Domain Controller aggiuntivo, DNS e Global Catalog |
 
-Entrambi appartengono attualmente allo stesso sito Active Directory predefinito e alla stessa rete locale.
+Entrambi appartengono allo stesso dominio Active Directory e alla stessa rete locale.
 
-La separazione geografica tra Italia e Australia non è ancora stata realizzata in questa fase.
+## 9. Considerazioni tecniche
 
-## 9. Conclusione
+La presenza di un secondo Domain Controller permette di approfondire la gestione di un'infrastruttura Active Directory con più controller di dominio.
+
+La promozione di SERVER02 costituisce inoltre il presupposto per verificare separatamente:
+
+- Replica degli oggetti Active Directory.
+- Replica delle zone DNS integrate in Active Directory.
+- Sincronizzazione delle cartelle tramite DFS Replication.
+
+Questi meccanismi svolgono funzioni differenti e richiedono verifiche specifiche.
+
+## 10. Conclusione
 
 SERVER02 è stato aggiunto correttamente al dominio `destronet.local` e promosso a Domain Controller aggiuntivo.
 
-La presenza di due Domain Controller costituisce la base per le successive verifiche della replica Active Directory e per la configurazione della replica DFS.
+La configurazione dei due server costituisce la base per le successive attività di verifica della replica Active Directory e di sincronizzazione dei file tramite DFS Replication.
 
 ---
 
