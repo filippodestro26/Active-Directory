@@ -1,126 +1,103 @@
-# Panoramica del laboratorio – Active Directory e DFS Replication
+# Panoramica del Laboratorio - Active Directory e DFS Replication
 
 ## 1. Introduzione
 
-Questo progetto documenta la realizzazione di un'infrastruttura di laboratorio basata su Windows Server 2022, Active Directory Domain Services (AD DS), DNS e DFS Replication (DFSR).
+Questo progetto documenta la realizzazione di un ambiente di laboratorio basato su Windows Server 2022, Active Directory Domain Services, DNS e DFS Replication.
 
-L'obiettivo è approfondire le attività di amministrazione di un ambiente Windows Server con due Domain Controller appartenenti allo stesso dominio, verificando la comunicazione tra i server, la gestione dei servizi di directory e la sincronizzazione bidirezionale di file e cartelle.
+L'obiettivo è configurare un dominio Active Directory con due Domain Controller e verificare il funzionamento dei principali servizi di infrastruttura.
 
-Il laboratorio è stato realizzato utilizzando macchine virtuali VMware.
+Il laboratorio è stato realizzato utilizzando macchine virtuali.
 
-## 2. Ambiente di laboratorio
+## 2. Obiettivi
 
-L'infrastruttura è composta da due macchine virtuali Windows Server 2022 Standard Evaluation.
+Le attività svolte comprendono:
 
-| Componente | SERVER01 | SERVER02 |
-|---|---|---|
-| Sistema operativo | Windows Server 2022 | Windows Server 2022 |
-| Ruolo | Domain Controller principale | Domain Controller aggiuntivo |
-| Indirizzo IPv4 | `192.168.1.24` | `192.168.1.12` |
-| Dominio | `destronet.local` | `destronet.local` |
-| DNS | Installato | Installato |
-| Global Catalog | Abilitato | Abilitato |
+- Installazione e configurazione del primo Domain Controller.
+- Creazione del dominio Active Directory.
+- Configurazione del servizio DNS.
+- Aggiunta di un secondo Domain Controller al dominio esistente.
+- Configurazione e verifica della replica di Active Directory.
+- Configurazione e verifica di DFS Replication.
+- Test di sincronizzazione dei file tra i due server.
 
-**Dominio Active Directory:**
+## 3. Ambiente di laboratorio
 
-```text
-destronet.local
-```
+| Componente | Configurazione |
+|---|---|
+| Sistema operativo | Windows Server 2022 Standard Evaluation |
+| Dominio | `destronet.local` |
+| NetBIOS | `DESTRONET` |
+| Primo Domain Controller | `SERVER01` |
+| Indirizzo IP SERVER01 | `192.168.1.24` |
+| Secondo Domain Controller | `SERVER02` |
+| Indirizzo IP SERVER02 | `192.168.1.12` |
+| Servizio directory | Active Directory Domain Services |
+| Risoluzione dei nomi | DNS |
+| Replica dei file | DFS Replication |
+| Virtualizzazione | VMware |
 
-**Nome NetBIOS:**
+*Nota: gli indirizzi IP riportati rappresentano i valori rilevati durante la configurazione del laboratorio.*
 
-```text
-DESTRONET
-```
+## 4. Architettura
 
-Entrambi i server appartengono alla stessa rete locale e allo stesso sito Active Directory predefinito.
+L'ambiente è composto da due server appartenenti allo stesso dominio Active Directory.
 
-## 3. Obiettivi del laboratorio
+**SERVER01**
+- Primo Domain Controller installato.
+- Gestisce il dominio `destronet.local`.
+- Ospita il servizio DNS.
+- Detiene i ruoli FSMO.
 
-Le attività realizzate sono state organizzate nei seguenti ambiti:
+**SERVER02**
+- Secondo Domain Controller del dominio.
+- Utilizza Active Directory Domain Services.
+- È configurato come Global Catalog.
+- Partecipa alla replica di Active Directory e alla replica DFS.
 
-- Installazione e configurazione di Active Directory Domain Services.
-- Creazione del dominio `destronet.local`.
-- Configurazione del primo Domain Controller SERVER01.
-- Aggiunta e promozione di SERVER02 come Domain Controller aggiuntivo.
-- Installazione e configurazione dei servizi DNS.
-- Verifica della struttura dei siti e della topologia di replica Active Directory.
-- Configurazione di cartelle condivise e relativi accessi.
-- Configurazione di DFS Replication.
-- Verifica della sincronizzazione bidirezionale tra i due server.
+## 5. Attività realizzate
 
-## 4. Active Directory Domain Services
+### 5.1 Configurazione di SERVER01
 
-SERVER01 è stato configurato come primo Domain Controller del dominio.
+Installazione di Windows Server 2022, configurazione iniziale del server, installazione dei ruoli Active Directory Domain Services e DNS e promozione a Domain Controller.
 
-Successivamente SERVER02 è stato aggiunto al dominio esistente e promosso a Domain Controller aggiuntivo.
+### 5.2 Aggiunta di SERVER02
 
-Entrambi i server dispongono dei ruoli AD DS e DNS e sono configurati come Global Catalog.
+Configurazione del secondo server, inserimento nel dominio esistente e successiva promozione a Domain Controller aggiuntivo.
 
-Questa configurazione permette di approfondire la gestione di un dominio con più controller di dominio.
+### 5.3 Configurazione DNS
 
-## 5. DNS
+Verifica delle zone DNS, dei record necessari al funzionamento di Active Directory e della risoluzione dei nomi del dominio.
 
-Il servizio DNS è stato installato e configurato per supportare il funzionamento di Active Directory.
+### 5.4 Replica Active Directory
 
-Sono state verificate le zone DNS del dominio e i record di servizio utilizzati per individuare i servizi LDAP e Kerberos.
+Verifica della presenza dei due Domain Controller nella struttura Active Directory e controllo della topologia di replica.
 
-SERVER02 utilizza SERVER01 come server DNS preferito nella configurazione di rete documentata durante la fase di aggiunta al dominio.
+### 5.5 DFS Replication
 
-## 6. Replica Active Directory
+Configurazione e verifica della replica dei contenuti tra SERVER01 e SERVER02.
 
-È stata verificata la presenza di entrambi i Domain Controller nella struttura di Active Directory Sites and Services.
+Per il test è stata utilizzata la cartella `Pubblica\Share`, all'interno della quale è stato creato il file `test01` su SERVER01.
 
-Attraverso l'operazione di controllo della topologia di replica è stata generata la struttura delle connessioni NTDS.
+La successiva verifica su SERVER02 ha confermato la presenza del file replicato.
 
-La verifica della replica effettiva degli oggetti Active Directory richiede controlli specifici aggiuntivi, documentati separatamente.
+## 6. Struttura della documentazione
 
-## 7. Cartelle condivise e DFS Replication
+La documentazione tecnica è organizzata in capitoli distinti:
 
-Nel laboratorio sono state predisposte cartelle condivise per consentire l'accesso alle risorse tra i server.
+1. Configurazione del Domain Controller SERVER01.
+2. Aggiunta e promozione di SERVER02.
+3. Configurazione e verifiche DNS.
+4. Topologia e replica Active Directory.
+5. Configurazione e test DFS Replication.
 
-È stata inoltre configurata DFS Replication per sincronizzare file e cartelle tra SERVER01 e SERVER02.
+## 7. Risultato
 
-Sono stati effettuati test in entrambe le direzioni:
+Il laboratorio ha permesso di realizzare un ambiente Active Directory composto da due Domain Controller e di verificare la replica dei file tramite DFS Replication.
 
-- Creazione di file e cartelle su SERVER01 e verifica della loro presenza su SERVER02.
-- Creazione della cartella `Pubblica` su SERVER02 e verifica della sua presenza su SERVER01.
+Le attività sono documentate attraverso procedure, verifiche e schermate dell'ambiente di laboratorio.
 
-I test hanno confermato la sincronizzazione bidirezionale degli elementi utilizzati durante le prove.
+## 8. Conclusioni
 
-## 8. Architettura attuale
+Questo progetto rappresenta un'esercitazione pratica sulle tecnologie Windows Server utilizzate nell'amministrazione di infrastrutture IT.
 
-L'infrastruttura realizzata in questa prima fase è composta da due server virtualizzati collegati alla stessa rete locale.
-
-Non è stata ancora configurata una separazione geografica tra sedi, né sono stati creati siti Active Directory distinti per sedi remote.
-
-La cartella `Pubblica` è esclusivamente un elemento utilizzato durante il test di replica e non rappresenta una sede geografica.
-
-## 9. Sviluppi futuri – Parte 2
-
-La seconda parte del progetto prevede l'evoluzione dell'ambiente verso uno scenario aziendale distribuito geograficamente.
-
-Tra le attività previste:
-
-- Simulazione di due sedi geograficamente distinte: Italia e Australia.
-- Configurazione di Active Directory Sites and Services.
-- Definizione delle subnet associate alle sedi.
-- Configurazione dei Site Link.
-- Analisi della replica Active Directory tra siti differenti.
-- Configurazione di DFS Namespace.
-- Organizzazione delle cartelle condivise tra le sedi.
-- Verifica dell'accesso alle risorse da entrambe le sedi.
-
-Queste attività saranno documentate separatamente nella Parte 2 del progetto.
-
-## 10. Conclusione
-
-La prima parte del laboratorio ha permesso di realizzare un'infrastruttura Windows Server 2022 con due Domain Controller appartenenti allo stesso dominio, configurare i servizi DNS e sperimentare la sincronizzazione bidirezionale tramite DFS Replication.
-
-Il progetto costituisce una base pratica per approfondire l'amministrazione di Active Directory, la gestione delle risorse condivise e la progettazione di infrastrutture Windows Server distribuite.
-
----
-
-**Tecnologie:** Windows Server 2022, Active Directory Domain Services, DNS, DFS Replication, VMware.
-
-**Progetto:** Active Directory – Windows Server Labs.
+Le attività svolte permettono di approfondire la gestione di Active Directory, DNS, Domain Controller e replica dei dati attraverso DFS Replication.
