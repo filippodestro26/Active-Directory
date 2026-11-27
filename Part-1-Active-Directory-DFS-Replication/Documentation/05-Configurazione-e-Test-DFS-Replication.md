@@ -1,129 +1,61 @@
-# 05 – Configurazione e test DFS Replication
+# 05 - Configurazione e Test DFS Replication
 
 ## 1. Obiettivo
 
-Questa fase del laboratorio riguarda la configurazione e la verifica di DFS Replication (DFSR) tra i due Domain Controller SERVER01 e SERVER02.
+Questa fase del laboratorio ha l'obiettivo di configurare e verificare la replica dei file tra i due Domain Controller:
 
-L'obiettivo è sincronizzare file e cartelle tra i due server, verificando il funzionamento della replica in entrambe le direzioni.
+- **SERVER01**
+- **SERVER02**
+
+La funzionalità utilizzata è **DFS Replication (DFSR)**, che consente di mantenere sincronizzati i contenuti delle cartelle replicate tra più server.
 
 ## 2. Ambiente di laboratorio
 
 | Componente | Configurazione |
 |---|---|
 | Dominio Active Directory | `destronet.local` |
-| Server 1 | SERVER01 |
-| Indirizzo IPv4 SERVER01 | `192.168.1.24` |
-| Server 2 | SERVER02 |
-| Indirizzo IPv4 SERVER02 | `192.168.1.12` |
-| Sistema operativo | Windows Server 2022 Standard Evaluation |
-| Tecnologia di replica | DFS Replication (DFSR) |
+| Primo Domain Controller | `SERVER01` |
+| Secondo Domain Controller | `SERVER02` |
+| Funzionalità | DFS Replication |
+| Cartella di test | `Pubblica\Share` |
 
-Entrambi i server appartengono allo stesso dominio Active Directory e sono configurati come Domain Controller.
+I due server appartengono allo stesso dominio Active Directory e fanno parte dello stesso ambiente di rete locale.
 
-## 3. Cartelle condivise
+## 3. Cartella utilizzata per il test
 
-Nel laboratorio è stata predisposta una cartella condivisa pubblica, utilizzata per organizzare e rendere accessibili le risorse attraverso la rete.
+Su SERVER01 è stata predisposta una cartella pubblica denominata `Pubblica`, contenente la cartella `Share`.
 
-La condivisione permette di approfondire:
+All'interno di `Share` è stato creato il file di test:
 
-- Accesso alle cartelle tramite rete.
-- Condivisione delle risorse tra server.
-- Gestione delle autorizzazioni di accesso.
-- Utilizzo delle cartelle condivise in un ambiente Windows Server.
+`test01`
 
-La condivisione di rete e la replica DFSR sono funzionalità distinte: una cartella condivisa consente l'accesso ai contenuti, mentre DFS Replication sincronizza i contenuti tra le cartelle replicate configurate.
+Questa struttura è stata utilizzata per verificare il funzionamento della replica tra i due server.
 
-## 4. Configurazione DFS Replication
+## 4. Verifica della replica
 
-È stata configurata DFS Replication tra SERVER01 e SERVER02 per consentire la sincronizzazione dei contenuti tra i due server.
+Il test è stato eseguito creando il file `test01` nella cartella `Share` presente su SERVER01.
 
-La configurazione permette di verificare la propagazione delle modifiche in entrambe le direzioni.
+Successivamente è stata verificata la presenza dello stesso file nella cartella corrispondente su SERVER02.
 
-I nomi esatti del gruppo di replica, della cartella replicata e i relativi percorsi locali devono essere riportati sulla base della configurazione effettivamente presente nell'ambiente.
+### Risultato
 
-## 5. Test di replica da SERVER01 a SERVER02
+La verifica ha avuto esito positivo:
 
-Per verificare il funzionamento della replica è stato creato un file e una cartella all'interno della cartella configurata per DFS Replication su SERVER01.
+- Il file `test01` è stato creato su SERVER01.
+- Il file è comparso anche su SERVER02.
+- La replica dei contenuti tra i due server è risultata funzionante.
 
-Successivamente è stata controllata la presenza degli stessi elementi su SERVER02.
+## 5. Risultato del laboratorio
 
-**Risultato osservato:**
+Il test conferma il corretto funzionamento della replica DFS Replication per la cartella utilizzata.
 
-I file e la cartella creati su SERVER01 sono comparsi correttamente su SERVER02.
+La sincronizzazione consente ai due server di disporre dei contenuti replicati senza dover copiare manualmente i file.
 
-<badge color="success">Test superato</badge>
+## 6. Note tecniche
 
-## 6. Test di replica da SERVER02 a SERVER01
+È importante distinguere tra:
 
-È stato eseguito anche il test nella direzione opposta.
+- **DFS Replication (DFSR):** tecnologia utilizzata per replicare i contenuti delle cartelle tra server.
+- **DFS Namespace (DFSN):** funzionalità distinta che permette di organizzare e presentare le cartelle condivise attraverso uno spazio dei nomi logico.
 
-Su SERVER02 è stata creata una cartella denominata:
-
-```text id="j8r7hf"
-Pubblica
-```
-
-Successivamente è stata verificata la presenza della stessa cartella su SERVER01.
-
-**Risultato osservato:**
-
-La cartella `Pubblica` è stata replicata correttamente da SERVER02 a SERVER01.
-
-<badge color="success">Test superato</badge>
-
-*Nota: il nome `Pubblica` è stato utilizzato esclusivamente per identificare la cartella di prova. Non indica una sede geografica o una separazione fisica tra i server.*
-
-## 7. Risultati dei test
-
-| Test | Direzione | Risultato |
-|---|---|---|
-| Creazione di file e cartella | SERVER01 → SERVER02 | Superato |
-| Creazione cartella `Pubblica` | SERVER02 → SERVER01 | Superato |
-
-I test hanno confermato il funzionamento della replica bidirezionale per gli elementi utilizzati durante le prove.
-
-## 8. DFS Replication e DFS Namespace
-
-È importante distinguere due tecnologie:
-
-- **DFS Replication (DFSR):** sincronizza i contenuti delle cartelle tra più server.
-- **DFS Namespace (DFSN):** permette di organizzare le cartelle condivise attraverso uno spazio dei nomi logico, offrendo percorsi di accesso indipendenti dal singolo server.
-
-In questa fase è stata verificata DFS Replication. La configurazione di DFS Namespace non è inclusa nei test documentati.
-
-## 9. Limiti dell'ambiente attuale
-
-In questa prima fase entrambi i server si trovano nella stessa rete locale e appartengono al sito Active Directory predefinito.
-
-Non è stata configurata una separazione geografica tra i server.
-
-La configurazione realizzata rappresenta un ambiente di laboratorio locale per lo studio di Active Directory, delle cartelle condivise e della replica DFS.
-
-## 10. Sviluppi futuri
-
-Nella seconda parte del progetto verrà realizzata una configurazione più vicina a uno scenario aziendale distribuito geograficamente.
-
-Le attività previste comprendono:
-
-- Simulazione di due sedi geograficamente distinte: Italia e Australia.
-- Configurazione di siti Active Directory distinti.
-- Definizione delle subnet associate alle sedi.
-- Configurazione dei collegamenti tra siti.
-- Analisi della replica Active Directory tra sedi differenti.
-- Configurazione di DFS Namespace.
-- Organizzazione delle cartelle condivise.
-- Verifica dell'accesso alle risorse tra le sedi.
-
-## 11. Conclusione
-
-I test effettuati hanno confermato il funzionamento della replica DFS bidirezionale tra SERVER01 e SERVER02 per i file e le cartelle utilizzati durante le prove.
-
-Questa configurazione costituisce la base per lo sviluppo della seconda parte del laboratorio, dedicata alla gestione delle risorse condivise e alla progettazione di un'infrastruttura Windows Server distribuita geograficamente.
-
----
-
-**Ambiente:** laboratorio virtualizzato Windows Server 2022 su VMware.
-
-**Tecnologie:** Active Directory Domain Services, DNS, cartelle condivise SMB e DFS Replication.
-
-**Progetto:** Active Directory – Windows Server Labs.
+Questo documento riguarda esclusivamente la replica dei dati tramite DFS Replication.
